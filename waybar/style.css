@@ -1,0 +1,125 @@
+* {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(59, 18, 92, 0.92);
+    color: #cdd6f4;
+    border-bottom: 2px solid rgba(128, 60, 200, 0.4);
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #6c7086;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    color: #cdd6f4;
+    background: rgba(168, 85, 247, 0.2);
+}
+
+#workspaces button.active {
+    color: #cba6f7;
+    border-bottom: 2px solid #cba6f7;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+    border-bottom: 2px solid #f38ba8;
+}
+
+#window {
+    color: #a6adc8;
+    padding: 0 8px;
+    font-style: italic;
+}
+
+#clock {
+    color: #e2e8f0;
+    font-weight: bold;
+    padding: 0 12px;
+}
+
+#cpu {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#temperature {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#temperature.critical {
+    color: #f38ba8;
+}
+
+#custom-gpu-temp {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#memory {
+    color: #fab387;
+    padding: 0 8px;
+}
+
+#battery {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#battery.warning {
+    color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#network {
+    color: #89dceb;
+    padding: 0 8px;
+}
+
+#pulseaudio {
+    color: #cba6f7;
+    padding: 0 8px;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f38ba8;
+}
+
+#custom-audio-mode {
+    color: #cba6f7;
+    padding: 0 8px;
+}
+
+#custom-audio-mode.bass {
+    color: #f9e2af;
+    font-weight: bold;
+}

@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+    "modules-left": [
+        "clock",
+	"mpris"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "cpu",
+        "temperature",
+        "custom/gpu-temp",
+        "memory",
+        "tray"
+    ],
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+		"calendar": {
+		"mode"          : "year",
+		"mode-mon-col"  : 3,
+		"weeks-pos"     : "left",
+		"on-scroll"     : 1,
+		"on-click-right": "mode",
+		"format": {
+			"months":     "<span color='#ffead3'><b>{}</b></span>",
+			"days":       "<span color='#8f07ff'><b>{}</b></span>",
+			"weeks":      "<span color='#b601f2'><b>W{}</b></span>",
+			"weekdays":   "<span color='#DB98D9'><b>{}</b></span>",
+			"today":      "<span color='#03FFFB'><b><u>{}</u></b></span>"
+		}
+	},
+	"actions":{
+		"on-click":"mode"
+	}
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 2,
+        "tooltip": false
+    },
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon3/temp1_input",
+        "critical-threshold": 70,
+        "warning-threshold": 50,
+        "format": "CPU: {temperatureC}\u00b0C",
+        "format-critical": " {temperatureC}\u00b0C",
+        "interval": 3,
+        "tooltip-format": "CPU (k10temp Tctl): {temperatureC}\u00b0C"
+    },
+    "custom/gpu-temp": {
+        "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null || echo N/A",
+        "format": "GPU: {}\u00b0C",
+        "interval": 3,
+        "tooltip": true,
+        "tooltip-format": "GPU Temperature: {}\u00b0C"
+    },
+    "memory": {
+        "format": " {used:0.1f}G",
+        "interval": 5
+    },
+    "network": {
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": " {ipaddr}",
+        "format-disconnected": "disconnected",
+        "tooltip-format": "{ifname}: {ipaddr}\n{essid}",
+        "on-click": "foot -e nmtui"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " muted",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "pavucontrol"
+    },
+    "tray": {
+        "spacing": 8
+    },
+"mpris": {
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "⏸ {dynamic}",
+    "dynamic-len": 40,
+    "dynamic-order": ["title", "artist"],
+    "interval": 1,
+    "on-click": "swaync-client -t",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+}
+}
